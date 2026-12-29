@@ -1,6 +1,6 @@
 ##-----------------------------------------------------------------------------
 ##
-## Copyright (C) 2015-2025 David Hill
+## Copyright (C) 2015-2026 David Hill
 ##
 ## See COPYING for license information.
 ##
@@ -30,6 +30,8 @@ add_executable(acsvm-exec
 )
 
 target_link_libraries(acsvm-exec acsvm-util)
+
+ACSVM_TARGET_COMMON(acsvm-exec)
 
 ACSVM_INSTALL_EXE(acsvm-exec)
 

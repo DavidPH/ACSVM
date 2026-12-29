@@ -1,6 +1,6 @@
 ##-----------------------------------------------------------------------------
 ##
-## Copyright (C) 2015-2025 David Hill
+## Copyright (C) 2015-2026 David Hill
 ##
 ## See COPYING for license information.
 ##
@@ -10,13 +10,10 @@
 ##
 ##-----------------------------------------------------------------------------
 
-cmake_minimum_required(VERSION 2.6...3.31)
-
-cmake_policy(SET CMP0017 NEW)
+cmake_minimum_required(VERSION 3.1...4.5)
 
 project(acsvm)
 
-include(CheckCCompilerFlag)
 include(CheckCXXCompilerFlag)
 
 
@@ -63,24 +60,19 @@ function(ACSVM_INSTALL_LIB name nameAPI pathAPI)
 endfunction()
 
 ##
-## ACSVM_TRY_C_FLAG
+## ACSVM_TARGET_COMMON
 ##
-function(ACSVM_TRY_C_FLAG flag name)
-   CHECK_C_COMPILER_FLAG(${flag} ACSVM_C_FLAG_${name})
+function(ACSVM_TARGET_COMMON target)
+   target_compile_features(${target} PUBLIC cxx_std_11)
 
-   if(ACSVM_C_FLAG_${name})
-      set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} ${flag}" PARENT_SCOPE)
+   target_include_directories(${target} PRIVATE "..")
+
+   if(ACSVM_CXX_FLAG_Wall)
+      target_compile_options(${target} PRIVATE -Wall)
    endif()
-endfunction()
 
-##
-## ACSVM_TRY_CXX_FLAG
-##
-function(ACSVM_TRY_CXX_FLAG flag name)
-   CHECK_CXX_COMPILER_FLAG(${flag} ACSVM_CXX_FLAG_${name})
-
-   if(ACSVM_CXX_FLAG_${name})
-      set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${flag}" PARENT_SCOPE)
+   if(ACSVM_CXX_FLAG_Wextra)
+      target_compile_options(${target} PRIVATE -Wextra)
    endif()
 endfunction()
 
@@ -91,21 +83,8 @@ endfunction()
 
 set(ACSVM_SHARED_DEFAULT ON)
 
-if(NOT ACSVM_NOFLAGS)
-   if(CMAKE_C_COMPILER_ID STREQUAL "GNU" OR CMAKE_C_COMPILER_ID STREQUAL "Clang")
-      ACSVM_TRY_C_FLAG(-Wall    Wall)
-      ACSVM_TRY_C_FLAG(-Wextra  Wextra)
-
-      ACSVM_TRY_C_FLAG(-std=c11 STD_C)
-   endif()
-
-   if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" OR CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
-      ACSVM_TRY_CXX_FLAG(-Wall    Wall)
-      ACSVM_TRY_CXX_FLAG(-Wextra  Wextra)
-
-      ACSVM_TRY_CXX_FLAG(-std=c++11 STD_CXX)
-   endif()
-endif()
+CHECK_CXX_COMPILER_FLAG(-Wall   ACSVM_CXX_FLAG_Wall)
+CHECK_CXX_COMPILER_FLAG(-Wextra ACSVM_CXX_FLAG_Wextra)
 
 if(MSVC)
    # Disable shared by default, as the source does not contain the needed
@@ -171,7 +150,7 @@ endif()
 ##
 ## ACSVM_SHARED
 ##
-## If true (or equiavalent), libraries will be built as SHARED. Otherwise,
+## If true (or equivalent), libraries will be built as SHARED. Otherwise,
 ## they are built as STATIC.
 ##
 if(NOT DEFINED ACSVM_SHARED)
@@ -189,13 +168,6 @@ if(ACSVM_SHARED)
 else()
    set(ACSVM_SHARED_DECL STATIC)
 endif()
-
-
-##----------------------------------------------------------------------------|
-## Environment Configuration                                                  |
-##
-
-include_directories(.)
 
 
 ##----------------------------------------------------------------------------|

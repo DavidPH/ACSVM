@@ -1,6 +1,6 @@
 ##-----------------------------------------------------------------------------
 ##
-## Copyright (C) 2015-2025 David Hill
+## Copyright (C) 2015-2026 David Hill
 ##
 ## See COPYING for license information.
 ##
@@ -40,6 +40,8 @@ add_library(acsvm-util ${ACSVM_SHARED_DECL}
 )
 
 target_link_libraries(acsvm-util acsvm)
+
+ACSVM_TARGET_COMMON(acsvm-util)
 
 ACSVM_INSTALL_LIB(acsvm-util Util Util)
 

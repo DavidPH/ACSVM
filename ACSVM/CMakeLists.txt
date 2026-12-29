@@ -89,6 +89,8 @@ add_library(acsvm ${ACSVM_SHARED_DECL}
    Tracer.cpp
 )
 
+ACSVM_TARGET_COMMON(acsvm)
+
 ACSVM_INSTALL_LIB(acsvm ACSVM ACSVM)
 
 ## EOF
