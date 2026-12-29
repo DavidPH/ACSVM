@@ -67,6 +67,9 @@ function(ACSVM_TARGET_COMMON target)
 
    target_include_directories(${target} PRIVATE "..")
 
+   # TODO 2026-12-29: Update include paths in source files instead of this.
+   target_include_directories(${target} PRIVATE .)
+
    if(ACSVM_CXX_FLAG_Wall)
       target_compile_options(${target} PRIVATE -Wall)
    endif()
